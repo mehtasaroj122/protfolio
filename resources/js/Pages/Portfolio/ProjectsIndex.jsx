@@ -1,24 +1,20 @@
 import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 
-const imgModules = import.meta.glob('./assets/images/*.{webp,png}', { eager: true });
-const assetImgMap = {};
-for (const [p, m] of Object.entries(imgModules)) {
-    const name = p.split('/').pop();
-    assetImgMap[name] = m.default || m;
-}
-
 const imgUrl = s => {
     if (!s) return null;
     if (s.startsWith('http')) return s;
-    const webpName = s.replace(/^images\//, '').replace(/\.(png|jpg|jpeg)$/i, '.webp');
-    return assetImgMap[webpName] || '/' + s;
+    if (s.startsWith('/')) return s;
+    return '/' + s;
 };
 
 const allProjectImgs = p => (p.images?.length ? p.images : (p.image ? [p.image] : []));
+const initialsFor = name => (name || 'Saroj Kumar Mehta').split(' ').filter(Boolean).slice(0, 2).map(part => part[0]?.toUpperCase()).join('');
 
 export default function ProjectsIndex({ projects, profile }) {
     const [filter, setFilter] = useState('');
+    const displayName = profile?.name || 'Saroj Kumar Mehta';
+    const displayInitials = initialsFor(displayName);
 
     const allTags = [...new Set(projects.flatMap(p => p.tags || []))];
     const filtered = filter
@@ -27,7 +23,7 @@ export default function ProjectsIndex({ projects, profile }) {
 
     return (
         <>
-        <Head title={'Projects — ' + (profile?.name || 'Sital Mahato')} />
+        <Head title={'Projects — ' + displayName} />
         <style>{`
             :root{--primary:#2563eb;--primary-dark:#1d4ed8;--accent:#c2410c;--accent2:#10b981;--bg:#f8faff;--white:#ffffff;--dark:#0f172a;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--card:#ffffff;}
             *{margin:0;padding:0;box-sizing:border-box;}
@@ -45,8 +41,8 @@ export default function ProjectsIndex({ projects, profile }) {
 
         <nav className="nav-pill">
             <Link href="/" className="nav-logo">
-                <div className="badge">SM</div>
-                {profile?.name || 'Sital Mahato'}
+                <div className="badge">{displayInitials}</div>
+                {displayName}
             </Link>
             <ul className="nav-links">
                 <li><Link href="/">Home</Link></li>
@@ -105,14 +101,14 @@ export default function ProjectsIndex({ projects, profile }) {
 
         <footer style={{background:'var(--dark)',color:'#94a3b8',padding:'40px 24px',textAlign:'center'}}>
             <div style={{maxWidth:'700px',margin:'0 auto'}}>
-                <div style={{fontSize:'1.5rem',fontWeight:'800',color:'#fff',marginBottom:'12px'}}>[ <span style={{color:'var(--accent)'}}>{(profile?.name||'Sital Mahato').split(' ')[0]}</span> {(profile?.name||'Sital Mahato').split(' ').slice(1).join(' ')} ]</div>
-                <p style={{fontSize:'.88rem',marginBottom:'20px'}}>Crafting digital experiences. Building the future. 🇳🇵</p>
+                <div style={{fontSize:'1.5rem',fontWeight:'800',color:'#fff',marginBottom:'12px'}}>[ <span style={{color:'var(--accent)'}}>{displayName.split(' ')[0]}</span> {displayName.split(' ').slice(1).join(' ')} ]</div>
+                <p style={{fontSize:'.88rem',marginBottom:'20px'}}>Android, Laravel, REST APIs, and practical software projects.</p>
                 <div style={{display:'flex',justifyContent:'center',gap:'20px',flexWrap:'wrap',marginBottom:'20px'}}>
                     {['about','skills','projects','services','journey','contact'].map(s => (
                         <Link key={s} href="/" style={{color:'#94a3b8',fontSize:'.85rem'}}>{s.charAt(0).toUpperCase() + s.slice(1)}</Link>
                     ))}
                 </div>
-                <div style={{fontSize:'.8rem',borderTop:'1px solid #1e293b',paddingTop:'20px'}}>© {new Date().getFullYear()} {profile?.name||'Sital Mahato'}. Crafted with ♥ &amp; ☕ in Nepal.</div>
+                <div style={{fontSize:'.8rem',borderTop:'1px solid #1e293b',paddingTop:'20px'}}>© {new Date().getFullYear()} {displayName}. Built in Nepal.</div>
             </div>
         </footer>
         </>

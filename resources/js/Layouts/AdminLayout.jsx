@@ -244,11 +244,11 @@ function SidebarContent({ collapsed, setCollapsed, onClose, unreadCount, t }) {
             {/* Logo */}
             <div style={{ padding: '16px 12px', borderBottom: `1px solid ${t.sidebarBorder}`, flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '9px' }}>
-                    <div style={{ width: '34px', height: '34px', flexShrink: 0, background: `linear-gradient(135deg,${t.accent},${t.accentEnd})`, borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '800', fontSize: '13px' }}>SM</div>
+                    <div style={{ width: '34px', height: '34px', flexShrink: 0, background: `linear-gradient(135deg,${t.accent},${t.accentEnd})`, borderRadius: '9px', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: '800', fontSize: '13px' }}>SK</div>
                     {!collapsed && <>
                         <div style={{ flex: 1, overflow: 'hidden' }}>
-                            <div style={{ color: '#F1F5F9', fontWeight: '700', fontSize: '13px', whiteSpace: 'nowrap' }}>Portfolio CMS</div>
-                            <div style={{ color: t.sidebarGroupLabel, fontSize: '10px', marginTop: '1px', whiteSpace: 'nowrap' }}>Admin Dashboard</div>
+                            <div style={{ color: '#F1F5F9', fontWeight: '700', fontSize: '13px', whiteSpace: 'nowrap' }}>Saroj Portfolio</div>
+                            <div style={{ color: t.sidebarGroupLabel, fontSize: '10px', marginTop: '1px', whiteSpace: 'nowrap' }}>Content Dashboard</div>
                         </div>
                         {/* Close button: only visible on desktop collapsed toggle; on mobile it's controlled by overlay */}
                         {setCollapsed && <button onClick={() => setCollapsed(true)} style={{ background: 'none', border: 'none', color: t.sidebarGroupLabel, cursor: 'pointer', padding: '3px', lineHeight: 0, flexShrink: 0 }}>

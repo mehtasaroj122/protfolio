@@ -1,12 +1,26 @@
 import { useState, useEffect } from 'react';
 import { Head, Link } from '@inertiajs/react';
 
-const imgModules = import.meta.glob('./assets/images/*.{webp,png}', { eager: true });
-const assetImgMap = {};
-for (const [p, m] of Object.entries(imgModules)) {
-    const name = p.split('/').pop();
-    assetImgMap[name] = m.default || m;
-}
+const fallbackProfile = {
+    name: 'Saroj Kumar Mehta',
+    title: 'Android & Web Developer',
+    bio: "I'm Saroj Kumar Mehta, a passionate IT student and Android & Web Developer from Inaruwa, Sunsari, Nepal. I build secure, responsive web and mobile applications with Laravel, Kotlin, PHP, MySQL, and REST APIs.",
+    email: 'mehtasaroj122@gmail.com',
+    phone: '+977 9807044875',
+    location: 'Inaruwa, Sunsari, Nepal',
+    avatar: 'images/image.png',
+    resume: 'images/saroj_cv.pdf',
+    github: 'https://github.com/mehtasaroj122',
+    linkedin: 'https://www.linkedin.com/in/saroj-mehta-585583376/',
+    availability: 'Available for Work / Freelance / Internship',
+};
+
+const initialsFor = name => (name || 'Saroj Kumar Mehta')
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map(part => part[0]?.toUpperCase())
+    .join('');
 
 export default function Portfolio({ profile = null, skills = {}, projects = [], services = [], experiences = [], stats = {} }) {
     const [scrolled, setScrolled] = useState(false);
@@ -19,7 +33,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
     const [contactStatus, setContactStatus] = useState('idle');
     const [contactErrors, setContactErrors] = useState({});
 
-    const defaultWords = ['Full Stack Developer','UI/UX Designer','Laravel & PHP Expert','React Developer','Problem Solver','Freelancer · Nepal 🇳🇵'];
+    const defaultWords = ['Android & Web Developer','Laravel Developer','Kotlin Android Developer','REST API Developer','IT Student · Nepal'];
     const typewriterWords = profile?.typewriter_words?.length ? profile.typewriter_words : defaultWords;
 
     useEffect(() => { window.addEventListener('scroll', () => setScrolled(window.scrollY > 40)); }, []);
@@ -42,13 +56,19 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
     const imgUrl = s => {
         if (!s) return null;
         if (s.startsWith('http')) return s;
-        const filename = s.replace(/^images\//, '');
-        return assetImgMap[filename] || '/' + s;
+        if (s.startsWith('/')) return s;
+        return '/' + s;
     };
-    const avatarUrl = imgUrl(profile?.avatar);
-    const resumeUrl = profile?.resume
-        ? imgUrl(profile.resume)
-        : '/images/sitalmahato.pdf';
+    const displayName = profile?.name || fallbackProfile.name;
+    const displayEmail = profile?.email || fallbackProfile.email;
+    const displayPhone = profile?.phone || fallbackProfile.phone;
+    const displayLocation = profile?.location || fallbackProfile.location;
+    const displayGithub = profile?.github || fallbackProfile.github;
+    const displayLinkedin = profile?.linkedin || fallbackProfile.linkedin;
+    const displayAvailability = profile?.availability || fallbackProfile.availability;
+    const displayInitials = initialsFor(displayName);
+    const avatarUrl = imgUrl(profile?.avatar || fallbackProfile.avatar);
+    const resumeUrl = imgUrl(profile?.resume || fallbackProfile.resume);
     const allProjectImgs = p => (p.images?.length ? p.images : (p.image ? [p.image] : []));
     const navClick = (e, id) => { e.preventDefault(); setMenuOpen(false); document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }); };
 
@@ -75,7 +95,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
 
     return (
         <>
-        <Head title={(profile?.name || 'Sital Mahato') + ' — Portfolio'}>
+        <Head title="Saroj Kumar Mehta | Android & Web Developer">
             {avatarUrl && <link rel="preload" as="image" href={avatarUrl} />}
             {avatarUrl && <link rel="icon" type="image/webp" href={avatarUrl + (profile?.updated_at ? '?v=' + new Date(profile.updated_at).getTime() : '')} />}
         </Head>
@@ -139,15 +159,15 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
         {/* NAV */}
         <nav className={`nav-pill${scrolled ? ' scrolled' : ''}`} id="mainNav">
             <a href="#hero" className="nav-logo" onClick={e => navClick(e,'hero')}>
-                <div className="badge">SM</div>
-                {profile?.name || 'Sital Mahato'}
+                <div className="badge">{displayInitials}</div>
+                {displayName}
             </a>
             <ul className="nav-links">
                 {['about','skills','projects','services','journey','contact'].map(s => (
                     <li key={s}><a href={`#${s}`} onClick={e => navClick(e,s)}>{s.charAt(0).toUpperCase()+s.slice(1)}</a></li>
                 ))}
             </ul>
-            <a href={`mailto:${profile?.email||'sitalmahato077@gmail.com'}`} className="nav-cta">Hire Me</a>
+            <a href={`mailto:${displayEmail}`} className="nav-cta">Contact Me</a>
             <button className={`hamburger${menuOpen?' open':''}`} onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu">
                 <span/><span/><span/>
             </button>
@@ -158,7 +178,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
             {['about','skills','projects','services','journey','contact'].map(s => (
                 <a key={s} href={`#${s}`} onClick={e => navClick(e,s)}>{s.charAt(0).toUpperCase()+s.slice(1)}</a>
             ))}
-            <a href={`mailto:${profile?.email||'sitalmahato077@gmail.com'}`} className="mob-cta">Hire Me</a>
+            <a href={`mailto:${displayEmail}`} className="mob-cta">Contact Me</a>
         </div>
 
         <main id="main-content">
@@ -170,7 +190,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                 <div>
                     <div style={{display:'inline-flex',alignItems:'center',gap:'8px',background:'rgba(255,255,255,.1)',border:'1px solid rgba(255,255,255,.2)',padding:'6px 16px',borderRadius:'50px',fontSize:'.8rem',fontWeight:'600',color:'#4ade80',marginBottom:'20px',backdropFilter:'blur(8px)'}}>
                         <span style={{width:'8px',height:'8px',background:'#4ade80',borderRadius:'50%',animation:'pulse 1.5s infinite',display:'inline-block'}}/>
-                        {profile?.availability || 'Available for Work'}
+                        {displayAvailability}
                     </div>
                     <div style={{fontFamily:"'Fira Code',monospace",fontSize:'1rem',color:'#fb923c',marginBottom:'20px',fontWeight:'500',minHeight:'1.6em',display:'flex',alignItems:'center',gap:'2px'}}>
                         <span style={{color:'rgba(255,255,255,.4)',marginRight:'4px'}}>&gt;_</span>
@@ -178,18 +198,18 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                         <span style={{display:'inline-block',width:'2px',height:'1.1em',background:'#fb923c',marginLeft:'2px',animation:'blink .75s step-end infinite',verticalAlign:'middle'}}/>
                     </div>
                     <h1 style={{fontSize:'clamp(2.2rem,4vw,3.2rem)',fontWeight:'800',lineHeight:'1.15',marginBottom:'8px',color:'#fff'}}>
-                        Hello, I'm<br/><span style={{color:'#60a5fa'}}>{profile?.name || 'Sital Mahato'}</span>
+                        Hello, I'm<br/><span style={{color:'#60a5fa'}}>{displayName}</span>
                     </h1>
                     <p style={{color:'rgba(255,255,255,.65)',fontSize:'1rem',maxWidth:'480px',marginBottom:'32px'}}>
-                        Crafting high-performance, secure, and creative digital solutions. I specialize in building interfaces you can feel and systems that actually work.
+                        Building practical Android and web applications with Laravel, Kotlin, PHP, MySQL, and REST APIs, with a focus on clean UI and real-world usability.
                     </p>
                     <div className="hero-btns" style={{display:'flex',gap:'12px',flexWrap:'wrap',marginBottom:'36px'}}>
-                        <a href={`mailto:${profile?.email||'sitalmahato077@gmail.com'}`} style={{background:'var(--gradient2)',color:'#fff',padding:'12px 28px',borderRadius:'50px',fontWeight:'700',fontSize:'.95rem',boxShadow:'0 4px 20px rgba(249,115,22,.3)'}}>Hire Me</a>
+                        <a href={`mailto:${displayEmail}`} style={{background:'var(--gradient2)',color:'#fff',padding:'12px 28px',borderRadius:'50px',fontWeight:'700',fontSize:'.95rem',boxShadow:'0 4px 20px rgba(249,115,22,.3)'}}>Contact Me</a>
                         {resumeUrl && <a href={resumeUrl} target="_blank" rel="noreferrer" style={{background:'#fff',color:'var(--primary)',padding:'12px 28px',borderRadius:'50px',fontWeight:'700',fontSize:'.95rem',border:'2px solid var(--primary)'}}>Download CV</a>}
-                        <a href={`https://wa.me/${(profile?.phone||'+9779704191610').replace(/\D/g,'')}`} target="_blank" rel="noreferrer" style={{background:'#14793f',color:'#fff',padding:'12px 28px',borderRadius:'50px',fontWeight:'700',fontSize:'.95rem'}}>💬 WhatsApp</a>
+                        <a href={`https://wa.me/${displayPhone.replace(/\D/g,'')}`} target="_blank" rel="noreferrer" style={{background:'#14793f',color:'#fff',padding:'12px 28px',borderRadius:'50px',fontWeight:'700',fontSize:'.95rem'}}>WhatsApp</a>
                     </div>
                     <div className="hero-socials" style={{display:'flex',gap:'12px'}}>
-                        {[{url:profile?.github||'https://github.com/sitalmahato00',icon:GH,title:'GitHub'},{url:profile?.linkedin||'https://linkedin.com/in/sitalmahato',icon:LI,title:'LinkedIn'},{url:`mailto:${profile?.email||'sitalmahato077@gmail.com'}`,icon:EM,title:'Email'},{url:`tel:${(profile?.phone||'+9779704191610').replace(/\s/g,'')}`,icon:PH,title:'Phone'}].map(s=>(
+                        {[{url:displayGithub,icon:GH,title:'GitHub'},{url:displayLinkedin,icon:LI,title:'LinkedIn'},{url:`mailto:${displayEmail}`,icon:EM,title:'Email'},{url:`tel:${displayPhone.replace(/\s/g,'')}`,icon:PH,title:'Phone'}].map(s=>(
                             <a key={s.title} href={s.url} target={s.url.startsWith('http')?'_blank':undefined} rel="noreferrer" title={s.title} style={{width:'40px',height:'40px',background:'rgba(255,255,255,.1)',border:'1px solid rgba(255,255,255,.2)',borderRadius:'10px',display:'flex',alignItems:'center',justifyContent:'center',color:'rgba(255,255,255,.7)',transition:'all .2s',backdropFilter:'blur(8px)'}}>
                                 {s.icon}
                             </a>
@@ -205,7 +225,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                         ))}
                         {avatarUrl
                             ? <img fetchpriority="high" src={avatarUrl} alt={profile?.name||'Profile'} style={{width:'250px',height:'250px',borderRadius:'50%',objectFit:'cover',border:'4px solid rgba(255,255,255,.9)',boxShadow:'0 0 0 1px rgba(255,255,255,.1),0 20px 60px rgba(37,99,235,.4)',position:'relative',zIndex:2,animation:'float 6s ease-in-out infinite'}}/>
-                            : <div style={{width:'250px',height:'250px',borderRadius:'50%',background:'var(--gradient)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'5rem',color:'#fff',fontWeight:'800',border:'4px solid rgba(255,255,255,.9)',position:'relative',zIndex:2,animation:'float 6s ease-in-out infinite'}}>SM</div>
+                            : <div style={{width:'250px',height:'250px',borderRadius:'50%',background:'var(--gradient)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:'5rem',color:'#fff',fontWeight:'800',border:'4px solid rgba(255,255,255,.9)',position:'relative',zIndex:2,animation:'float 6s ease-in-out infinite'}}>{displayInitials}</div>
                         }
                     </div>
                     <div style={{display:'grid',gridTemplateColumns:'repeat(3,1fr)',gap:'12px',width:'100%',maxWidth:'300px'}}>
@@ -222,7 +242,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
 
         {/* PROMO BANNER */}
         <div style={{background:'var(--gradient)',padding:'16px 24px',textAlign:'center',color:'#fff'}}>
-            <p style={{fontSize:'.95rem'}}>🚀 <strong>Available for Freelance Projects</strong> — Building websites, apps &amp; software for businesses. <strong>Contact: {profile?.email||'sitalmahato077@gmail.com'}</strong></p>
+            <p style={{fontSize:'.95rem'}}><strong>Android & Web Developer</strong> — Personal projects, Laravel backends, Android apps, and REST API integrations. <strong>Contact: {displayEmail}</strong></p>
         </div>
 
         {/* STATS BAR */}
@@ -247,9 +267,9 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                         <span className="section-tag">// 02. WHO AM I</span>
                         <h2 className="section-title">About Me</h2>
                         {avatarUrl && <div style={{marginBottom:'20px'}}><img fetchpriority="high" src={avatarUrl} alt={profile?.name} style={{width:'80px',height:'80px',borderRadius:'50%',objectFit:'cover',border:'3px solid var(--primary)',boxShadow:'0 4px 16px rgba(37,99,235,.2)'}}/></div>}
-                        <p style={{color:'var(--muted)',fontSize:'.95rem',marginBottom:'20px'}}>{profile?.bio || "I'm Sital Mahato, a motivated IT student from Golbazar, Siraha, deeply passionate about building efficient, robust, and user-friendly software solutions."}</p>
+                        <p style={{color:'var(--muted)',fontSize:'.95rem',marginBottom:'20px'}}>{profile?.bio || fallbackProfile.bio}</p>
                         <div style={{display:'flex',flexDirection:'column',gap:'10px',marginTop:'20px'}}>
-                            {[['Name', profile?.name||'Sital Mahato'],['Email', profile?.email||'sitalmahato077@gmail.com'],['Phone', profile?.phone||'+977 9704191610'],['Location', profile?.location||'Golbazar, Siraha, Nepal 🇳🇵']].map(([k,v])=>(
+                            {[['Name', displayName],['Email', displayEmail],['Phone', displayPhone],['Location', displayLocation]].map(([k,v])=>(
                                 <div key={k} style={{display:'flex',gap:'12px',alignItems:'center',background:'#f8faff',borderRadius:'10px',padding:'10px 14px'}}>
                                     <span style={{fontWeight:'700',fontSize:'.85rem',color:'var(--dark)',minWidth:'70px'}}>{k}</span>
                                     <span style={{fontSize:'.85rem',color:'var(--muted)'}}>{v}</span>
@@ -257,13 +277,13 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                             ))}
                             <div style={{display:'flex',gap:'12px',alignItems:'center',background:'#f8faff',borderRadius:'10px',padding:'10px 14px'}}>
                                 <span style={{fontWeight:'700',fontSize:'.85rem',color:'var(--dark)',minWidth:'70px'}}>Status</span>
-                                <span className="status-pill">{profile?.availability||'Available'}</span>
+                                <span className="status-pill">{displayAvailability}</span>
                             </div>
                         </div>
                     </div>
                     <div>
                         <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'14px'}}>
-                            {[{icon:'📍',val:'Nepal',desc:'Biratnagar HQ'},{icon:'👥',val:`${stats.tech_stack||8}+`,desc:'Skills Mastered'},{icon:'🏆',val:`${stats.projects_delivered||50}+`,desc:'Projects Done'},{icon:'🎧',val:'24/7',desc:'Always Ready'}].map(c=>(
+                            {[{icon:'📍',val:'Nepal',desc:'Based in Inaruwa'},{icon:'👥',val:`${stats.tech_stack||8}+`,desc:'Skills Practiced'},{icon:'🏆',val:`${stats.projects_delivered||1}+`,desc:'Featured Project'},{icon:'🎧',val:'REST',desc:'API Focus'}].map(c=>(
                                 <div key={c.desc} style={{background:'var(--card)',border:'1px solid var(--border)',borderRadius:'16px',padding:'20px',textAlign:'center',boxShadow:'0 2px 12px rgba(0,0,0,.04)'}}>
                                     <div style={{fontSize:'1.8rem',marginBottom:'8px'}}>{c.icon}</div>
                                     <div style={{fontSize:'1.3rem',fontWeight:'800',color:'var(--primary)'}}>{c.val}</div>
@@ -272,8 +292,8 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                             ))}
                         </div>
                         <div style={{marginTop:'20px',background:'#f0f4ff',borderRadius:'16px',padding:'20px'}}>
-                            <div style={{fontWeight:'700',color:'var(--dark)',marginBottom:'10px'}}>Quick Features</div>
-                            {['Websites from NPR 7,999','Delivery in 3–5 Days','Free Consultation','Founded 2082 BS · Nepal-based & Global'].map(f=>(
+                            <div style={{fontWeight:'700',color:'var(--dark)',marginBottom:'10px'}}>Current Focus</div>
+                            {['Library Management System','Android App Development','Laravel Backend APIs','Diploma in IT'].map(f=>(
                                 <div key={f} style={{display:'flex',gap:'8px',alignItems:'center',fontSize:'.88rem',color:'#5e6d82',marginBottom:'6px'}}>
                                     <span style={{color:'var(--accent2)',fontWeight:'700'}}>✓</span> {f}
                                 </div>
@@ -289,7 +309,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
             <div className="section-inner">
                 <span className="section-tag">// 03. ARSENAL</span>
                 <h2 className="section-title">My Skills</h2>
-                <p className="section-desc">A curated set of technologies I use to build powerful, scalable digital products.</p>
+                <p className="section-desc">Technologies I practice through Android, Laravel, database, and web development projects.</p>
                 <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(200px,1fr))',gap:'20px'}}>
                     {Object.entries(skills).map(([cat, items])=>(
                         <div key={cat} style={{background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'16px',padding:'20px'}}>
@@ -319,7 +339,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                         <div style={{background:'#fff',border:'1px solid var(--border)',borderRadius:'20px',overflow:'hidden',boxShadow:'0 2px 12px rgba(0,0,0,.04)',transition:'all .25s',cursor:'pointer',display:'flex',flexDirection:'column',height:'100%'}}
                             onMouseEnter={e=>{e.currentTarget.style.transform='translateY(-4px)';e.currentTarget.style.boxShadow='0 8px 30px rgba(0,0,0,.1)';}}
                             onMouseLeave={e=>{e.currentTarget.style.transform='';e.currentTarget.style.boxShadow='';}}>
-                            {allProjectImgs(p).length > 0 && <div style={{height:'180px',overflow:'hidden',flexShrink:0}}><img src={allProjectImgs(p)[0]} alt={p.title} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/></div>}
+                            {allProjectImgs(p).length > 0 && <div style={{height:'180px',overflow:'hidden',flexShrink:0}}><img src={imgUrl(allProjectImgs(p)[0])} alt={p.title} style={{width:'100%',height:'100%',objectFit:'cover',display:'block'}}/></div>}
                             <div style={{padding:'20px',display:'flex',flexDirection:'column',flex:1}}>
                                 <div style={{display:'flex',flexWrap:'wrap',gap:'6px',marginBottom:'10px'}}>
                                     {(p.tags||[]).map(t=><span key={t} style={{background:'var(--bg)',color:'var(--primary)',borderRadius:'6px',padding:'3px 10px',fontSize:'.74rem',fontWeight:'700',border:'1px solid rgba(37,99,235,.15)'}}>{t}</span>)}
@@ -353,7 +373,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
             <div className="section-inner">
                 <span className="section-tag">// 06. WHAT I DO</span>
                 <h2 className="section-title">My Services</h2>
-                <p className="section-desc">Professional digital solutions tailored for your business needs.</p>
+                <p className="section-desc">Areas I am actively building and improving through real projects.</p>
                 <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fill,minmax(280px,1fr))',gap:'20px'}}>
                     {services.map(s=>(
                         <div key={s.id} style={{background:'var(--bg)',border:'1px solid var(--border)',borderRadius:'18px',padding:'24px',position:'relative'}}>
@@ -364,7 +384,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                             <ul style={{listStyle:'none',display:'flex',flexDirection:'column',gap:'5px',marginBottom:'16px'}}>
                                 {(s.features||[]).map((f,i)=><li key={i} style={{fontSize:'.82rem',color:'var(--text)',display:'flex',alignItems:'center',gap:'8px'}}><span style={{color:'var(--accent2)',fontWeight:'700'}}>✓</span>{f}</li>)}
                             </ul>
-                            <a href={`mailto:${profile?.email||'sitalmahato077@gmail.com'}`} style={{color:'var(--primary)',fontWeight:'700',fontSize:'.85rem'}}>Get Quote →</a>
+                            <a href={`mailto:${displayEmail}`} style={{color:'var(--primary)',fontWeight:'700',fontSize:'.85rem'}}>Contact →</a>
                         </div>
                     ))}
                 </div>
@@ -407,11 +427,11 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
             <div className="section-inner">
                 <span className="section-tag">// 07. TRANSMISSION</span>
                 <h2 className="section-title">Get In Touch</h2>
-                <p className="section-desc">Let's build something extraordinary together. Have a project in mind? My inbox is always open.</p>
+                <p className="section-desc">Reach out for Android, Laravel, API, portfolio, or academic project discussions.</p>
                 <div className="contact-grid" style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'48px',alignItems:'start'}}>
                     <div>
                         <div style={{display:'flex',flexDirection:'column',gap:'14px',marginBottom:'24px'}}>
-                            {[{icon:'📧',lbl:'Email',val:profile?.email||'sitalmahato077@gmail.com',href:`mailto:${profile?.email||'sitalmahato077@gmail.com'}`},{icon:'📞',lbl:'Phone',val:profile?.phone||'+977 9704191610',href:`tel:${(profile?.phone||'+9779704191610').replace(/\s/g,'')}`},{icon:'📍',lbl:'Location',val:profile?.location||'Golbazar, Siraha, Nepal | Remote worldwide'},{icon:'🕐',lbl:'Availability',val:'Mon–Sat, 9AM–6PM NPT'}].map(item=>(
+                            {[{icon:'📧',lbl:'Email',val:displayEmail,href:`mailto:${displayEmail}`},{icon:'📞',lbl:'Phone',val:displayPhone,href:`tel:${displayPhone.replace(/\s/g,'')}`},{icon:'📍',lbl:'Location',val:displayLocation},{icon:'🕐',lbl:'Availability',val:displayAvailability}].map(item=>(
                                 <div key={item.lbl} style={{background:'#fff',border:'1px solid var(--border)',borderRadius:'14px',padding:'16px 18px',display:'flex',alignItems:'center',gap:'14px'}}>
                                     <div style={{fontSize:'1.4rem'}}>{item.icon}</div>
                                     <div>
@@ -424,7 +444,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                             ))}
                         </div>
                         <div style={{display:'flex',flexDirection:'column',gap:'10px'}}>
-                            {[{href:`mailto:${profile?.email||'sitalmahato077@gmail.com'}`,label:'📧 Send Email',bg:'var(--gradient)'},{href:`tel:${(profile?.phone||'+9779704191610').replace(/\s/g,'')}`,label:`📞 ${profile?.phone||'+977 9704191610'}`,bg:'#fff',color:'var(--text)',border:'2px solid var(--border)'},{href:profile?.github||'https://github.com/sitalmahato00',label:'View GitHub',bg:'#0f172a'},{href:profile?.linkedin||'https://linkedin.com/in/sitalmahato',label:'LinkedIn Profile',bg:'#0077b5'}].map(btn=>(
+                            {[{href:`mailto:${displayEmail}`,label:'Send Email',bg:'var(--gradient)'},{href:`tel:${displayPhone.replace(/\s/g,'')}`,label:displayPhone,bg:'#fff',color:'var(--text)',border:'2px solid var(--border)'},{href:displayGithub,label:'View GitHub',bg:'#0f172a'},{href:displayLinkedin,label:'LinkedIn Profile',bg:'#0077b5'}].map(btn=>(
                                 <a key={btn.label} href={btn.href} target={btn.href.startsWith('http')?'_blank':undefined} rel="noreferrer" style={{display:'flex',alignItems:'center',justifyContent:'center',gap:'8px',padding:'14px',borderRadius:'14px',fontWeight:'700',fontSize:'.95rem',color:btn.color||'#fff',background:btn.bg,border:btn.border||'none'}}>{btn.label}</a>
                             ))}
                         </div>
@@ -432,7 +452,7 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
                     <div>
                         <div style={{background:'#fff',border:'1px solid var(--border)',borderRadius:'16px',padding:'20px',marginBottom:'20px'}}>
                             <div style={{fontWeight:'700',fontSize:'.9rem',color:'var(--dark)',marginBottom:'12px'}}>Ready to connect?</div>
-                            {[['Response time','Within 24 hours'],['Project type','Web, App, Design'],['Work mode','Remote / Hybrid'],['Status','✅ Available']].map(([k,v])=>(
+                            {[['Response time','Usually within 24 hours'],['Project type','Android, Laravel, APIs'],['Work mode','Remote / Local'],['Status',displayAvailability]].map(([k,v])=>(
                                 <div key={k} style={{display:'flex',justifyContent:'space-between',fontSize:'.85rem',color:'var(--muted)',padding:'6px 0',borderBottom:'1px solid var(--border)'}}>
                                     <span>{k}</span><span style={{color:'var(--text)',fontWeight:'600'}}>{v}</span>
                                 </div>
@@ -474,14 +494,14 @@ export default function Portfolio({ profile = null, skills = {}, projects = [], 
         {/* FOOTER */}
         <footer style={{background:'var(--dark)',color:'#94a3b8',padding:'40px 24px',textAlign:'center'}}>
             <div style={{maxWidth:'700px',margin:'0 auto'}}>
-                <div style={{fontSize:'1.5rem',fontWeight:'800',color:'#fff',marginBottom:'12px'}}>[ <span style={{color:'var(--accent)'}}>{(profile?.name||'Sital Mahato').split(' ')[0]}</span> {(profile?.name||'Sital Mahato').split(' ').slice(1).join(' ')} ]</div>
-                <p style={{fontSize:'.88rem',marginBottom:'20px'}}>Crafting digital experiences. Building the future. 🇳🇵</p>
+                <div style={{fontSize:'1.5rem',fontWeight:'800',color:'#fff',marginBottom:'12px'}}>[ <span style={{color:'var(--accent)'}}>{displayName.split(' ')[0]}</span> {displayName.split(' ').slice(1).join(' ')} ]</div>
+                <p style={{fontSize:'.88rem',marginBottom:'20px'}}>Android, Laravel, REST APIs, and practical software projects.</p>
                 <div style={{display:'flex',justifyContent:'center',gap:'20px',flexWrap:'wrap',marginBottom:'20px'}}>
                     {['about','skills','projects','services','journey','contact'].map(s=>(
                         <a key={s} href={`#${s}`} onClick={e=>navClick(e,s)} style={{color:'#94a3b8',fontSize:'.85rem'}}>{s.charAt(0).toUpperCase()+s.slice(1)}</a>
                     ))}
                 </div>
-                <div style={{fontSize:'.8rem',borderTop:'1px solid #1e293b',paddingTop:'20px'}}>© {new Date().getFullYear()} {profile?.name||'Sital Mahato'}. Crafted with ♥ &amp; ☕ in Nepal.</div>
+                <div style={{fontSize:'.8rem',borderTop:'1px solid #1e293b',paddingTop:'20px'}}>© {new Date().getFullYear()} {displayName}. Built in Nepal.</div>
             </div>
         </footer>
         </>

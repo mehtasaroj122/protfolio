@@ -1,5 +1,7 @@
 <?php
+
 namespace Database\Seeders;
+
 use App\Models\User;
 use App\Models\Profile;
 use App\Models\Skill;
@@ -7,77 +9,298 @@ use App\Models\Project;
 use App\Models\Service;
 use App\Models\Experience;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create(['name' => 'Sital Mahato', 'email' => 'admin@portfolio.com', 'password' => bcrypt('password')]);
+        User::where('email', 'admin@portfolio.com')->delete();
 
-        Profile::create([
-            'name' => 'Sital Mahato',
-            'title' => 'Full Stack Developer',
-            'bio' => "I'm Sital Mahato, a motivated IT student from Golbazar, Siraha, deeply passionate about building efficient, robust, and user-friendly software solutions. Currently pursuing a Diploma in Information Technology at Manmohan Memorial Polytechnic. My expertise spans Java, C++, React, Laravel, and Node.js.",
-            'email' => 'sitalmahato077@gmail.com',
-            'phone' => '+977 9704191610',
-            'location' => 'Golbazar, Siraha, Nepal',
-            'avatar' => 'images/image.png',
-            'resume' => 'images/sitalmahato.pdf',
-            'github' => 'https://github.com/sitalmahato00',
-            'linkedin' => 'https://linkedin.com/in/sitalmahato',
-            'availability' => 'Available for Work',
-            'typewriter_words' => ['Full Stack Developer', 'UI/UX Designer', 'Laravel & PHP Expert', 'React Developer', 'Problem Solver', 'Freelancer · Nepal 🇳🇵']
-        ]);
+        Profile::where('email', 'sitalmahato077@gmail.com')
+            ->orWhere('name', 'Sital Mahato')
+            ->delete();
+
+        Project::whereIn('title', [
+            'MMP Management Platform',
+            'E-Commerce Solution',
+            'IT-DMS: Enterprise Suite',
+            'Smart Task Analytics',
+            'Dynamic Weather Hub',
+            'Academic Result Portal',
+        ])->delete();
+
+        Service::whereIn('title', [
+            'Full Stack Development',
+            'UI/UX Design',
+            'Laravel & PHP Systems',
+            'Mobile-First Web Design',
+            'Deployment & DevOps',
+        ])->delete();
+
+        Experience::whereIn('title', [
+            'Web Developer',
+            'Web Designer',
+            'Production Projects',
+            'Full Stack Mastery',
+        ])->delete();
+
+        Skill::whereIn('name', [
+            'UI/UX',
+            'Responsive',
+        ])->delete();
+
+        User::updateOrCreate(
+            ['email' => 'mehtasaroj122@gmail.com'],
+            [
+                'name' => 'Saroj Kumar Mehta',
+                'password' => Hash::make('mehtasaroj122'),
+            ]
+        );
+
+        Profile::updateOrCreate(
+            ['email' => 'mehtasaroj122@gmail.com'],
+            [
+                'name' => 'Saroj Kumar Mehta',
+                'title' => 'Android & Web Developer',
+                'bio' => "I'm Saroj Kumar Mehta, a passionate IT student and Android & Web Developer from Inaruwa, Sunsari, Nepal. Currently pursuing a Diploma in Information Technology at Manmohan Memorial Polytechnic, I enjoy building secure, responsive, and user-friendly web and mobile applications. I have hands-on experience with Laravel, PHP, MySQL, Kotlin, REST APIs, HTML, CSS, JavaScript, Tailwind CSS, Git, and GitHub. I focus on creating practical software solutions with clean code, modern UI, and real-world usability.",
+                'email' => 'mehtasaroj122@gmail.com',
+                'phone' => '+977 9807044875',
+                'location' => 'Inaruwa, Sunsari, Nepal',
+                'avatar' => 'images/image.png',
+                'resume' => 'images/saroj_cv.pdf',
+                'github' => 'https://github.com/mehtasaroj122',
+                'linkedin' => 'https://www.linkedin.com/in/saroj-mehta-585583376/',
+                'availability' => 'Available for Work / Freelance / Internship',
+                'typewriter_words' => [
+                    'Android & Web Developer',
+                    'Laravel Developer',
+                    'Kotlin Android Developer',
+                    'Full Stack Developer',
+                    'REST API Developer',
+                    'IT Student · Nepal 🇳🇵'
+                ],
+            ]
+        );
 
         $skills = [
+            // Frontend
             ['category' => 'Frontend', 'icon' => '🎨', 'name' => 'HTML5', 'order' => 1],
             ['category' => 'Frontend', 'icon' => '🎨', 'name' => 'CSS3', 'order' => 2],
             ['category' => 'Frontend', 'icon' => '🎨', 'name' => 'JavaScript', 'order' => 3],
-            ['category' => 'Frontend', 'icon' => '🎨', 'name' => 'React', 'order' => 4],
-            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'Node.js', 'order' => 5],
-            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'Laravel', 'order' => 6],
-            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'Java', 'order' => 7],
-            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'PHP', 'order' => 8],
-            ['category' => 'Database', 'icon' => '🗃️', 'name' => 'MySQL', 'order' => 9],
-            ['category' => 'Database', 'icon' => '🗃️', 'name' => 'MongoDB', 'order' => 10],
-            ['category' => 'Database', 'icon' => '🗃️', 'name' => 'Redis', 'order' => 11],
-            ['category' => 'Design', 'icon' => '🎭', 'name' => 'Figma', 'order' => 12],
-            ['category' => 'Design', 'icon' => '🎭', 'name' => 'UI/UX', 'order' => 13],
-            ['category' => 'Design', 'icon' => '🎭', 'name' => 'Responsive', 'order' => 14],
-            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'Git', 'order' => 15],
-            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'GitHub', 'order' => 16],
-            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'Vercel', 'order' => 17],
-            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'Netlify', 'order' => 18],
+            ['category' => 'Frontend', 'icon' => '🎨', 'name' => 'Tailwind CSS', 'order' => 4],
+            ['category' => 'Frontend', 'icon' => '🎨', 'name' => 'React', 'order' => 5],
+            ['category' => 'Frontend', 'icon' => '🎨', 'name' => 'Responsive Design', 'order' => 6],
+
+            // Backend
+            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'PHP', 'order' => 7],
+            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'Laravel', 'order' => 8],
+            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'REST API', 'order' => 9],
+            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'Node.js', 'order' => 10],
+            ['category' => 'Backend', 'icon' => '⚙️', 'name' => 'Java', 'order' => 11],
+
+            // Mobile
+            ['category' => 'Mobile', 'icon' => '📱', 'name' => 'Kotlin', 'order' => 12],
+            ['category' => 'Mobile', 'icon' => '📱', 'name' => 'Android Development', 'order' => 13],
+            ['category' => 'Mobile', 'icon' => '📱', 'name' => 'Retrofit', 'order' => 14],
+            ['category' => 'Mobile', 'icon' => '📱', 'name' => 'MVVM Architecture', 'order' => 15],
+
+            // Database
+            ['category' => 'Database', 'icon' => '🗃️', 'name' => 'MySQL', 'order' => 16],
+            ['category' => 'Database', 'icon' => '🗃️', 'name' => 'MongoDB', 'order' => 17],
+            ['category' => 'Database', 'icon' => '🗃️', 'name' => 'Redis', 'order' => 18],
+
+            // Design
+            ['category' => 'Design', 'icon' => '🎭', 'name' => 'Figma', 'order' => 19],
+            ['category' => 'Design', 'icon' => '🎭', 'name' => 'UI/UX Design', 'order' => 20],
+
+            // Tools
+            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'Git', 'order' => 21],
+            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'GitHub', 'order' => 22],
+            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'Postman', 'order' => 23],
+            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'VS Code', 'order' => 24],
+            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'cPanel', 'order' => 25],
+            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'Vercel', 'order' => 26],
+            ['category' => 'Tools', 'icon' => '🛠️', 'name' => 'Netlify', 'order' => 27],
         ];
-        foreach ($skills as $s) Skill::create($s);
+
+        foreach ($skills as $skill) {
+            Skill::updateOrCreate(
+                ['name' => $skill['name']],
+                $skill
+            );
+        }
 
         $projects = [
-            ['title' => 'MMP Management Platform', 'description' => 'An enterprise-grade college platform featuring Redis caching and rate-limiting for unmatched stability and security.', 'image' => 'images/mmp.png', 'tags' => ['Laravel', 'Redis', 'Security'], 'live_url' => '#', 'github_url' => '#', 'order' => 1],
-            ['title' => 'E-Commerce Solution', 'description' => 'A high-performance e-commerce platform featuring secure payment integration and seamless UX/UI design for modern retail.', 'image' => 'images/ecommerce.png', 'tags' => ['React', 'Node.js', 'Tailwind', 'Stripe'], 'live_url' => '#', 'github_url' => '#', 'order' => 2],
-            ['title' => 'IT-DMS: Enterprise Suite', 'description' => 'A complex role-based management system for department operations, automating academic records and attendance tracking.', 'image' => 'images/dit.png', 'tags' => ['Laravel', 'MySQL', 'PHP', 'Security'], 'live_url' => null, 'github_url' => 'https://github.com/sitalmahato00/IT-DMS', 'order' => 3],
-            ['title' => 'Smart Task Analytics', 'description' => 'A productivity powerhouse leveraging real-time updates and intuitive design to streamline project management workflows.', 'image' => 'images/task.png', 'tags' => ['React', 'Node.js', 'WebSockets'], 'live_url' => '#', 'github_url' => '#', 'order' => 4],
-            ['title' => 'Dynamic Weather Hub', 'description' => 'Engineered for speed and accuracy, this app delivers real-time meteorological insights through advanced API integration.', 'image' => 'images/weather.png', 'tags' => ['JavaScript', 'APIs', 'Data Viz'], 'live_url' => '#', 'github_url' => '#', 'order' => 5],
-            ['title' => 'Academic Result Portal', 'description' => 'A scalable, production-ready portal for student records, optimized for high traffic and instant data retrieval.', 'image' => 'images/resultit.png', 'tags' => ['React', 'Next.js', 'Serverless'], 'live_url' => 'https://sitalmahato00.github.io/DIT_result/', 'github_url' => '#', 'order' => 6],
+            [
+                'title' => 'Library Management System',
+                'description' => 'A complete role-based Library Management System built with Laravel, MySQL, and Kotlin Android. The system includes Admin, Staff, and Student portals, book management, issue and return tracking, fines, book requests, notifications, profile management, authentication, REST API integration, and mobile app support.',
+                'image' => 'images/lms.png',
+                'images' => null,
+                'tags' => [
+                    'Laravel',
+                    'PHP',
+                    'MySQL',
+                    'Kotlin',
+                    'Android',
+                    'REST API',
+                    'Tailwind CSS',
+                    'GitHub'
+                ],
+                'live_url' => 'https://lms.saroj00.com.np/',
+                'github_url' => '#',
+                'order' => 1,
+            ],
         ];
-        foreach ($projects as $p) Project::create($p);
+
+        foreach ($projects as $project) {
+            Project::updateOrCreate(
+                ['title' => $project['title']],
+                $project
+            );
+        }
 
         $services = [
-            ['title' => 'Full Stack Development', 'description' => 'End-to-end web apps built with React, Node.js, and Laravel. Secure, scalable, production-ready.', 'icon' => '🖥️', 'features' => ['React / Next.js Frontend', 'Node.js / Laravel Backend', 'REST API Development', 'Role-based Access Systems'], 'is_popular' => true, 'order' => 1],
-            ['title' => 'UI/UX Design', 'description' => 'Responsive, intuitive interfaces designed in Figma with premium modern aesthetics.', 'icon' => '🎨', 'features' => ['Figma Prototypes & Wireframes', 'Responsive Web Design', 'Design Systems & Branding', 'Pixel-perfect Implementation'], 'is_popular' => false, 'order' => 2],
-            ['title' => 'Laravel & PHP Systems', 'description' => 'Robust backend systems with role-based management, Redis caching, and enterprise-grade security.', 'icon' => '⚙️', 'features' => ['Enterprise Management Platforms', 'MySQL / Redis Integration', 'Authentication & Security', 'Academic & ERP Systems'], 'is_popular' => false, 'order' => 3],
-            ['title' => 'Database & API Integration', 'description' => 'Optimized database design and third-party API integration for real-time data and payments.', 'icon' => '🗄️', 'features' => ['MySQL & MongoDB Design', 'Payment Gateway Integration', 'Real-time Data (WebSockets)', 'Third-party API Integration'], 'is_popular' => false, 'order' => 4],
-            ['title' => 'Mobile-First Web Design', 'description' => 'Pixel-perfect websites that look and perform flawlessly on every device.', 'icon' => '📱', 'features' => ['Responsive Layouts', 'Touch-Friendly Interactions', 'Cross-Browser Compatibility', 'Adaptive Typography & Grids'], 'is_popular' => false, 'order' => 5],
-            ['title' => 'Deployment & DevOps', 'description' => 'End-to-end deployment using Git, GitHub, and hosting platforms from dev to production.', 'icon' => '🚀', 'features' => ['GitHub Pages / Vercel / Netlify', 'Git Workflow & CI Setup', 'Environment Configuration', 'Ongoing Maintenance Support'], 'is_popular' => false, 'order' => 6],
+            [
+                'title' => 'Web Development',
+                'description' => 'Responsive and user-friendly websites using HTML, CSS, JavaScript, Tailwind CSS, PHP, Laravel, and MySQL.',
+                'icon' => '🖥️',
+                'features' => [
+                    'Responsive Website Design',
+                    'Laravel Web Applications',
+                    'Dynamic Pages & Dashboards',
+                    'Clean and Maintainable Code'
+                ],
+                'is_popular' => true,
+                'order' => 1,
+            ],
+            [
+                'title' => 'Android App Development',
+                'description' => 'Modern Android applications using Kotlin, Retrofit, REST API integration, and local data handling.',
+                'icon' => '📱',
+                'features' => [
+                    'Kotlin Android Apps',
+                    'REST API Integration',
+                    'Login & Session Handling',
+                    'Offline-friendly App Features'
+                ],
+                'is_popular' => true,
+                'order' => 2,
+            ],
+            [
+                'title' => 'Laravel & PHP Backend',
+                'description' => 'Secure backend systems with authentication, role-based access, database management, and API development.',
+                'icon' => '⚙️',
+                'features' => [
+                    'Laravel Backend Development',
+                    'Role-based Access Control',
+                    'Authentication Systems',
+                    'Admin, Staff, and Student Modules'
+                ],
+                'is_popular' => false,
+                'order' => 3,
+            ],
+            [
+                'title' => 'Database & API Integration',
+                'description' => 'Database design and API integration for web and mobile applications using MySQL and REST APIs.',
+                'icon' => '🗄️',
+                'features' => [
+                    'MySQL Database Design',
+                    'REST API Development',
+                    'API Testing with Postman',
+                    'Mobile App Backend Connection'
+                ],
+                'is_popular' => false,
+                'order' => 4,
+            ],
+            [
+                'title' => 'UI/UX & Responsive Design',
+                'description' => 'Clean, simple, and mobile-friendly interfaces with modern layouts and better user experience.',
+                'icon' => '🎨',
+                'features' => [
+                    'Figma UI Planning',
+                    'Mobile-first Layouts',
+                    'Dashboard UI Design',
+                    'Dark Mode Friendly Design'
+                ],
+                'is_popular' => false,
+                'order' => 5,
+            ],
+            [
+                'title' => 'Deployment & Maintenance',
+                'description' => 'Project setup, GitHub management, hosting configuration, and basic maintenance support.',
+                'icon' => '🚀',
+                'features' => [
+                    'Git & GitHub Workflow',
+                    'cPanel Hosting Setup',
+                    'Environment Configuration',
+                    'Project Debugging & Updates'
+                ],
+                'is_popular' => false,
+                'order' => 6,
+            ],
         ];
-        foreach ($services as $s) Service::create($s);
+
+        foreach ($services as $service) {
+            Service::updateOrCreate(
+                ['title' => $service['title']],
+                $service
+            );
+        }
 
         $experiences = [
-            ['type' => 'work', 'title' => 'Web Developer', 'subtitle' => 'Freelancer', 'date_range' => 'Aug 2023 — Present', 'description' => 'Developing custom web applications, integrating APIs, and ensuring optimal performance and user experience across complex systems.', 'tags' => ['React', 'Node.js', 'Laravel', 'APIs'], 'order' => 1],
-            ['type' => 'work', 'title' => 'Web Designer', 'subtitle' => 'Creative Agency', 'date_range' => 'May 2023 — Present', 'description' => 'Designing responsive, intuitive, and visually appealing user interfaces with a focus on premium modern aesthetics.', 'tags' => ['Figma', 'UI/UX', 'CSS'], 'order' => 2],
-            ['type' => 'work', 'title' => 'Production Projects', 'subtitle' => 'Open Source & Freelance', 'date_range' => 'Present', 'description' => 'Building full-stack role-based systems including enterprise management platforms, academic portals, and real-time applications.', 'tags' => ['Full Stack', 'Laravel', 'React'], 'order' => 3],
-            ['type' => 'education', 'title' => 'Diploma in Information Technology', 'subtitle' => 'Manmohan Memorial Polytechnic', 'date_range' => '2023 — 2026', 'description' => 'Pursuing Diploma in IT with focus on full-stack development, database management, system security, and software engineering principles.', 'tags' => ['IT Diploma', 'In Progress'], 'order' => 4],
-            ['type' => 'education', 'title' => 'Full Stack Mastery', 'subtitle' => 'Self-directed Learning', 'date_range' => '2024', 'description' => 'Advanced Laravel, React, and API integration. Built production-grade full-stack role-based systems deployed for real users.', 'tags' => ['Laravel', 'React', 'APIs'], 'order' => 5],
+            [
+                'type' => 'work',
+                'title' => 'Android & Web Developer',
+                'subtitle' => 'Personal Projects',
+                'date_range' => '2024 — Present',
+                'description' => 'Building practical web and Android applications with focus on clean UI, backend integration, database design, authentication, and real-world usability.',
+                'tags' => ['Laravel', 'Kotlin', 'MySQL', 'REST API'],
+                'order' => 1,
+            ],
+            [
+                'type' => 'work',
+                'title' => 'Library Management System Developer',
+                'subtitle' => 'Final Year Project',
+                'date_range' => '2026',
+                'description' => 'Developed a complete Library Management System with Admin, Staff, and Student portals, Laravel backend, MySQL database, REST APIs, and Kotlin Android mobile application.',
+                'tags' => ['Laravel', 'PHP', 'MySQL', 'Kotlin', 'Android'],
+                'order' => 2,
+            ],
+            [
+                'type' => 'work',
+                'title' => 'Frontend & UI Developer',
+                'subtitle' => 'Portfolio and Academic Projects',
+                'date_range' => '2024 — Present',
+                'description' => 'Designed responsive pages, dashboards, forms, and user interfaces using HTML, CSS, JavaScript, Tailwind CSS, and Figma.',
+                'tags' => ['HTML', 'CSS', 'JavaScript', 'Tailwind CSS', 'Figma'],
+                'order' => 3,
+            ],
+            [
+                'type' => 'education',
+                'title' => 'Diploma in Information Technology',
+                'subtitle' => 'Manmohan Memorial Polytechnic',
+                'date_range' => '2023 — 2026',
+                'description' => 'Pursuing Diploma in Information Technology with focus on programming, database management, web development, mobile application development, networking, and software engineering concepts.',
+                'tags' => ['IT Diploma', 'Software Development', 'Database', 'Networking'],
+                'order' => 4,
+            ],
+            [
+                'type' => 'education',
+                'title' => 'Self-directed Learning',
+                'subtitle' => 'Web, Laravel, Android & Full Stack Development',
+                'date_range' => '2024 — Present',
+                'description' => 'Continuously learning and practicing Laravel, Android development, REST API integration, Git, GitHub, deployment, and modern full-stack development tools.',
+                'tags' => ['Laravel', 'Android', 'APIs', 'GitHub'],
+                'order' => 5,
+            ],
         ];
-        foreach ($experiences as $e) Experience::create($e);
+
+        foreach ($experiences as $experience) {
+            Experience::updateOrCreate(
+                ['title' => $experience['title']],
+                $experience
+            );
+        }
     }
 }

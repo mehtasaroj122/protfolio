@@ -10,7 +10,7 @@ use App\Models\Service;
 use App\Models\Experience;
 
 Route::get('/', function () {
-    $profile = Profile::first();
+    $profile = Profile::where('email', 'mehtasaroj122@gmail.com')->first() ?? Profile::first();
     return Inertia::render('Portfolio', [
         'profile'          => $profile,
         'skills'           => Skill::orderBy('order')->get()->groupBy('category'),
@@ -18,17 +18,17 @@ Route::get('/', function () {
         'services'         => Service::orderBy('order')->get(),
         'experiences'      => Experience::orderBy('order')->get(),
         'stats'            => [
-            'projects_delivered' => Project::count() ?: 50,
+            'projects_delivered' => Project::count() ?: 1,
             'tech_stack'         => Skill::distinct('name')->count() ?: 8,
-            'years_exp'          => 3,
-            'client_satisfaction'=> '100%',
-            'support'            => '24/7',
+            'years_exp'          => 1,
+            'client_satisfaction'=> 'Learning',
+            'support'            => 'REST APIs',
         ],
     ]);
 })->name('home');
 
 Route::get('/project/{project}', function (Project $project) {
-    $profile = Profile::first();
+    $profile = Profile::where('email', 'mehtasaroj122@gmail.com')->first() ?? Profile::first();
     return Inertia::render('Portfolio/ProjectShow', [
         'project' => $project,
         'profile' => $profile,
@@ -36,7 +36,7 @@ Route::get('/project/{project}', function (Project $project) {
 })->name('project.show');
 
 Route::get('/projects', function () {
-    $profile = Profile::first();
+    $profile = Profile::where('email', 'mehtasaroj122@gmail.com')->first() ?? Profile::first();
     return Inertia::render('Portfolio/ProjectsIndex', [
         'projects' => Project::orderBy('order')->get(),
         'profile'  => $profile,

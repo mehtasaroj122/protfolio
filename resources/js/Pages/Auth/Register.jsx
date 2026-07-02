@@ -26,7 +26,7 @@ export default function Register() {
                         type="text"
                         value={data.name}
                         onChange={e => setData('name', e.target.value)}
-                        placeholder="Sital Mahato"
+                        placeholder="Saroj Kumar Mehta"
                         autoFocus
                         autoComplete="name"
                     />

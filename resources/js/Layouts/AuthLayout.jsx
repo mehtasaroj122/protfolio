@@ -52,7 +52,7 @@ export default function AuthLayout({ children, title, subtitle }) {
                             fontWeight: '800',
                             fontSize: '20px',
                             margin: '0 auto 16px',
-                        }}>SM</div>
+                        }}>SK</div>
                         <h1 style={{ color: '#fff', fontWeight: '800', fontSize: '24px', marginBottom: '6px' }}>{title}</h1>
                         {subtitle && <p style={{ color: '#64748b', fontSize: '14px' }}>{subtitle}</p>}
                     </div>

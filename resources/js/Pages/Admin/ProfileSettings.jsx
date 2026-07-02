@@ -110,12 +110,12 @@ export default function AdminProfileSettings() {
                 <div className="adm-card" style={{ padding: '28px' }}>
                     <div style={{ fontSize: '14px', fontWeight: '700', color: t.text, marginBottom: '20px' }}>Personal Information</div>
                     <div className="adm-grid-2" style={{ gap: '16px' }}>
-                        <Field label="Full Name"><input className="adm-input" value={form.name || ''} onChange={e => setF('name', e.target.value)} placeholder="Sital Mahato" /></Field>
-                        <Field label="Professional Title"><input className="adm-input" value={form.title || ''} onChange={e => setF('title', e.target.value)} placeholder="Full Stack Developer" /></Field>
-                        <Field label="Email Address"><input className="adm-input" type="email" value={form.email || ''} onChange={e => setF('email', e.target.value)} placeholder="you@example.com" /></Field>
+                        <Field label="Full Name"><input className="adm-input" value={form.name || ''} onChange={e => setF('name', e.target.value)} placeholder="Saroj Kumar Mehta" /></Field>
+                        <Field label="Professional Title"><input className="adm-input" value={form.title || ''} onChange={e => setF('title', e.target.value)} placeholder="Android & Web Developer" /></Field>
+                        <Field label="Email Address"><input className="adm-input" type="email" value={form.email || ''} onChange={e => setF('email', e.target.value)} placeholder="mehtasaroj122@gmail.com" /></Field>
                         <Field label="Phone Number"><input className="adm-input" value={form.phone || ''} onChange={e => setF('phone', e.target.value)} placeholder="+977 9700000000" /></Field>
-                        <Field label="Location"><input className="adm-input" value={form.location || ''} onChange={e => setF('location', e.target.value)} placeholder="Biratnagar, Nepal" /></Field>
-                        <Field label="Availability Status"><input className="adm-input" value={form.availability || ''} onChange={e => setF('availability', e.target.value)} placeholder="Available for Work" /></Field>
+                        <Field label="Location"><input className="adm-input" value={form.location || ''} onChange={e => setF('location', e.target.value)} placeholder="Inaruwa, Sunsari, Nepal" /></Field>
+                        <Field label="Availability Status"><input className="adm-input" value={form.availability || ''} onChange={e => setF('availability', e.target.value)} placeholder="Available for Work / Freelance / Internship" /></Field>
                     </div>
                 </div>
             )}
@@ -132,7 +132,7 @@ export default function AdminProfileSettings() {
                         <textarea className="adm-input" rows={8} style={{ resize: 'vertical', fontFamily: "'Fira Code', monospace", fontSize: '13px' }}
                             value={typeof form.typewriter_words === 'string' ? form.typewriter_words : (form.typewriter_words || []).join('\n')}
                             onChange={e => setF('typewriter_words', e.target.value)}
-                            placeholder={"Full Stack Developer\nUI/UX Designer\nLaravel Expert\nReact Developer"} />
+                            placeholder={"Android & Web Developer\nLaravel Developer\nKotlin Android Developer\nREST API Developer"} />
                         <div style={{ marginTop: '10px', display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                             {(typeof form.typewriter_words === 'string' ? form.typewriter_words : (form.typewriter_words || []).join('\n')).split('\n').filter(Boolean).map((w, i) => (
                                 <span key={i} className="adm-badge adm-badge-blue">{w}</span>
@@ -151,7 +151,7 @@ export default function AdminProfileSettings() {
                             <div style={{ width: '90px', height: '90px', borderRadius: '50%', overflow: 'hidden', flexShrink: 0, border: `3px solid ${t.accent}40`, boxShadow: `0 0 20px rgba(99,102,241,0.2)` }}>
                                 {avatarUrl
                                     ? <img src={avatarUrl} alt="Avatar" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
-                                    : <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg,${t.accent},${t.accentEnd})`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '28px', fontWeight: '800' }}>SM</div>
+                                    : <div style={{ width: '100%', height: '100%', background: `linear-gradient(135deg,${t.accent},${t.accentEnd})`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '28px', fontWeight: '800' }}>SK</div>
                                 }
                             </div>
                             <div>
@@ -198,7 +198,7 @@ export default function AdminProfileSettings() {
                         {[
                             { key: 'github', label: 'GitHub URL', icon: '🐙', ph: 'https://github.com/username' },
                             { key: 'linkedin', label: 'LinkedIn URL', icon: '💼', ph: 'https://linkedin.com/in/username' },
-                            { key: 'email', label: 'Email Address', icon: '📧', ph: 'you@example.com' },
+                            { key: 'email', label: 'Email Address', icon: '📧', ph: 'mehtasaroj122@gmail.com' },
                             { key: 'phone', label: 'WhatsApp / Phone', icon: '📱', ph: '+977 9700000000' },
                         ].map(({ key, label, icon, ph }) => (
                             <div key={key}>

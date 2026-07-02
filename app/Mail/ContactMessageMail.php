@@ -3,6 +3,7 @@ namespace App\Mail;
 use App\Models\Contact;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -20,8 +21,13 @@ class ContactMessageMail extends Mailable
 
     public function envelope(): Envelope
     {
+        $subject = trim((string) $this->contact->subject) ?: 'Portfolio inquiry';
+
         return new Envelope(
-            subject: 'New Contact Message: ' . ($this->contact->subject ?? 'No Subject'),
+            subject: 'New portfolio inquiry from ' . $this->contact->name . ' — ' . $subject,
+            replyTo: [
+                new Address($this->contact->email, $this->contact->name),
+            ],
         );
     }
 
